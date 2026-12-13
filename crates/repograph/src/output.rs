@@ -150,7 +150,7 @@ fn write_repo_json(entries: &[ListEntry<'_>]) -> Result<(), RepographError> {
 
 fn write_repo_table(entries: &[ListEntry<'_>]) -> Result<(), RepographError> {
     let mut table = Table::new();
-    table.load_preset(UTF8_FULL);
+    table.load_style(UTF8_FULL);
     table.set_header(vec!["Name", "Path", "Description", "Stack"]);
     for entry in entries {
         table.add_row(vec![
@@ -233,7 +233,7 @@ fn write_workspace_list_table(
     workspaces: &BTreeMap<String, Workspace>,
 ) -> Result<(), RepographError> {
     let mut table = Table::new();
-    table.load_preset(UTF8_FULL);
+    table.load_style(UTF8_FULL);
     table.set_header(vec!["Name", "Description", "Members"]);
     for (name, ws) in workspaces {
         table.add_row(vec![
@@ -287,7 +287,7 @@ pub fn render_workspace_show(
         }
         OutputMode::Tty => {
             let mut table = Table::new();
-            table.load_preset(UTF8_FULL);
+            table.load_style(UTF8_FULL);
             table.set_header(vec!["Name", "Path", "Description", "Stack"]);
             for entry in &live_entries {
                 table.add_row(vec![
@@ -332,7 +332,7 @@ fn write_status_json(statuses: &[RepoStatus]) -> Result<(), RepographError> {
 
 fn write_status_table(statuses: &[RepoStatus]) -> Result<(), RepographError> {
     let mut table = Table::new();
-    table.load_preset(UTF8_FULL);
+    table.load_style(UTF8_FULL);
     table.set_header(vec![
         "Name", "Branch", "Upstream", "Ahead", "Behind", "Dirty", "State",
     ]);
@@ -378,7 +378,7 @@ pub fn render_hits(
         }
         OutputMode::Tty => {
             let mut table = Table::new();
-            table.load_preset(UTF8_FULL);
+            table.load_style(UTF8_FULL);
             table.set_header(vec!["Repo", "Path", "Line", "Score", "Snippet"]);
             for hit in hits {
                 table.add_row(vec![
@@ -637,7 +637,7 @@ fn render_doctor_table<W: Write>(
     writer: &mut W,
 ) -> Result<(), RepographError> {
     let mut table = Table::new();
-    table.load_preset(UTF8_FULL);
+    table.load_style(UTF8_FULL);
     table.set_header(vec!["Severity", "Check", "Target", "Message"]);
     for f in &report.checks {
         table.add_row(vec![
@@ -877,7 +877,7 @@ mod tests {
         let repos = fixture();
         // Build the table the same way `write_table` does, then assert structure.
         let mut table = Table::new();
-        table.load_preset(UTF8_FULL);
+        table.load_style(UTF8_FULL);
         table.set_header(vec!["Name", "Path", "Description", "Stack"]);
         for (name, repo) in &repos {
             table.add_row(vec![

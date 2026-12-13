@@ -889,7 +889,7 @@ fn maybe_assign_repos_to_workspaces(
     if create_new {
         loop {
             let ws_name = prompt_workspace_name(config)?;
-            config.create_workspace(ws_name.clone(), None)?;
+            config.create_workspace(ws_name, None)?;
             let another = cliclack::confirm("Create another workspace?")
                 .initial_value(false)
                 .interact()

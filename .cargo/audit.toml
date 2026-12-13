@@ -1,0 +1,9 @@
+# Read by `cargo audit` and the scheduled rustsec/audit-check workflow.
+# Keep in step with the [advisories] ignore list in deny.toml.
+[advisories]
+ignore = [
+    # `paste` is unmaintained with no security impact and no maintained
+    # replacement. It is a proc-macro pulled transitively via
+    # axoupdater -> image -> ravif -> rav1e, and via ort under `semantic`.
+    "RUSTSEC-2024-0436",
+]

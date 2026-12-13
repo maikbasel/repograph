@@ -47,7 +47,7 @@ pub fn create(_model_cache_dir: &Path) -> Result<Box<dyn Embedder>, String> {
 mod imp {
     use std::path::Path;
 
-    use fastembed::{EmbeddingModel, InitOptions, TextEmbedding};
+    use fastembed::{EmbeddingModel, TextEmbedding, TextInitOptions};
 
     use super::MODEL_ID;
     use crate::search::index::Embedder;
@@ -58,7 +58,7 @@ mod imp {
 
     impl FastEmbedder {
         pub fn new(model_cache_dir: &Path) -> Result<Self, String> {
-            let options = InitOptions::new(EmbeddingModel::BGESmallENV15)
+            let options = TextInitOptions::new(EmbeddingModel::BGESmallENV15)
                 .with_cache_dir(model_cache_dir.to_path_buf())
                 .with_show_download_progress(false);
             let model = TextEmbedding::try_new(options).map_err(|e| e.to_string())?;

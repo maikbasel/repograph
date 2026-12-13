@@ -38,7 +38,7 @@ use repograph_core::{
 };
 use rmcp::handler::server::router::tool::ToolRouter;
 use rmcp::handler::server::wrapper::Parameters;
-use rmcp::model::{CallToolResult, Implementation, ServerCapabilities, ServerInfo};
+use rmcp::model::{CallToolResult, Implementation, ServerCapabilities, ServerConfig};
 use rmcp::{ServerHandler, tool, tool_handler, tool_router};
 use schemars::JsonSchema;
 use serde::Deserialize;
@@ -378,9 +378,12 @@ impl RepographServer {
 // `router = self.tool_router` overrides the macro default of
 // `Self::tool_router()`, which would rebuild the whole router on every single
 // tool call and dispatch. The router is built once in `new`.
+// The macro expands to `async fn` trait methods without `.await`; the trait
+// signature requires them, so the lint cannot be satisfied in this crate.
+#[allow(clippy::unused_async_trait_impl)]
 #[tool_handler(router = self.tool_router)]
 impl ServerHandler for RepographServer {
-    fn get_info(&self) -> ServerInfo {
+    fn get_info(&self) -> ServerConfig {
         // Name and version are overwritten rather than taken from
         // `Implementation::from_build_env()`, which reads *rmcp's* crate
         // metadata and would announce this server to clients as "rmcp".
@@ -388,7 +391,7 @@ impl ServerHandler for RepographServer {
         identity.name = env!("CARGO_PKG_NAME").to_string();
         identity.version = env!("CARGO_PKG_VERSION").to_string();
 
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(identity)
             .with_instructions(SERVER_INSTRUCTIONS)
     }
