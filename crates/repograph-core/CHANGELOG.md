@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.2](https://github.com/maikbasel/repograph/compare/repograph-core-v0.6.1...repograph-core-v0.6.2) - 2026-12-13
+
+### Fixed
+
+- *(release)* build Apple Silicon on macos-15 and restore homepage ([#64](https://github.com/maikbasel/repograph/pull/64))
+
 ## [0.6.1](https://github.com/maikbasel/repograph/compare/repograph-core-v0.6.0...repograph-core-v0.6.1) - 2026-12-13
 
 ### Fixed
