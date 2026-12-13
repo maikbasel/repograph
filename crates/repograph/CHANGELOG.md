@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.6.2](https://github.com/maikbasel/repograph/compare/repograph-v0.6.1...repograph-v0.6.2) - 2026-12-13
+
+### Fixed
+
+- *(release)* build Apple Silicon on macos-15 and restore homepage ([#64](https://github.com/maikbasel/repograph/pull/64))
+
 ## [0.6.1](https://github.com/maikbasel/repograph/compare/repograph-v0.6.0...repograph-v0.6.1) - 2026-12-13
 
 ### Fixed
