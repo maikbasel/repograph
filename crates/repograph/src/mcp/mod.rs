@@ -378,6 +378,9 @@ impl RepographServer {
 // `router = self.tool_router` overrides the macro default of
 // `Self::tool_router()`, which would rebuild the whole router on every single
 // tool call and dispatch. The router is built once in `new`.
+// The macro expands to `async fn` trait methods without `.await`; the trait
+// signature requires them, so the lint cannot be satisfied in this crate.
+#[allow(clippy::unused_async_trait_impl)]
 #[tool_handler(router = self.tool_router)]
 impl ServerHandler for RepographServer {
     fn get_info(&self) -> ServerConfig {

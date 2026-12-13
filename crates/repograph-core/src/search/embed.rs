@@ -47,7 +47,7 @@ pub fn create(_model_cache_dir: &Path) -> Result<Box<dyn Embedder>, String> {
 mod imp {
     use std::path::Path;
 
-    use fastembed::{EmbeddingModel, TextInitOptions, TextEmbedding};
+    use fastembed::{EmbeddingModel, TextEmbedding, TextInitOptions};
 
     use super::MODEL_ID;
     use crate::search::index::Embedder;

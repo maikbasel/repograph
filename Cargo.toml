@@ -7,7 +7,6 @@ edition = "2024"
 license = "MIT"
 authors = ["Maik Basel <maik.basel@gmx.de>"]
 repository = "https://github.com/maikbasel/repograph"
-homepage = "https://github.com/maikbasel/repograph"
 readme = "README.md"
 # 1.88 is rmcp's floor (the MCP stdio server in the binary crate). The library
 # crate would still build on 1.85, but the workspace publishes one MSRV.
@@ -25,11 +24,14 @@ dunce = "1"
 unsafe_code = "forbid"
 
 [workspace.lints.clippy]
-all = "warn"
-pedantic = "warn"
-nursery = "warn"
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
 unwrap_used = "warn"
 expect_used = "warn"
+# The lint's fix, `assert_eq!(x, [] as [T; 0])`, needs a typed empty array at
+# each of ~30 test call sites; `assert!(x.is_empty())` stays the test idiom.
+assert_is_empty = "allow"
 
 [profile.release]
 lto = true
