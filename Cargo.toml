@@ -7,6 +7,8 @@ edition = "2024"
 license = "MIT"
 authors = ["Maik Basel <maik.basel@gmx.de>"]
 repository = "https://github.com/maikbasel/repograph"
+# cargo-dist writes this into the Homebrew formula; without it the formula has no homepage.
+homepage = "https://github.com/maikbasel/repograph"
 readme = "README.md"
 # 1.88 is rmcp's floor (the MCP stdio server in the binary crate). The library
 # crate would still build on 1.85, but the workspace publishes one MSRV.
@@ -32,6 +34,10 @@ expect_used = "warn"
 # The lint's fix, `assert_eq!(x, [] as [T; 0])`, needs a typed empty array at
 # each of ~30 test call sites; `assert!(x.is_empty())` stays the test idiom.
 assert_is_empty = "allow"
+
+[workspace.lints.cargo]
+# homepage feeds the Homebrew formula (see [workspace.package]).
+redundant_homepage = "allow"
 
 [profile.release]
 lto = true
