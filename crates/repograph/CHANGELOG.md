@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.6.1](https://github.com/maikbasel/repograph/compare/repograph-v0.6.0...repograph-v0.6.1) - 2026-12-13
+
+### Fixed
+
+- *(deps)* update dependencies to clear RUSTSEC advisories ([#62](https://github.com/maikbasel/repograph/pull/62))
+
 ## [0.6.0](https://github.com/maikbasel/repograph/compare/repograph-v0.5.0...repograph-v0.6.0) - 2026-08-11
 
 ### Added
