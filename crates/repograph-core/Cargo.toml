@@ -35,7 +35,7 @@ dunce = { workspace = true }
 # `git2`/search adapters in core may log; pure data structs must not.
 tracing = { workspace = true }
 toml = "1.0"
-git2 = { version = "0.21", default-features = false, features = [
+git2 = { version = "0.22", default-features = false, features = [
     "vendored-libgit2",
     "vendored-openssl",
     "https",
